@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <title>Log In</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<main class="form-page">
+
+    <h1>Log In</h1>
+
+    <p class="success" th:if="${param.registered}">
+        Account created. You can now log in.
+    </p>
+
+    <form
+            th:action="@{/login}"
+            th:object="${loginForm}"
+            method="post"
+    >
+        <p
+                class="error"
+                th:if="${#fields.hasGlobalErrors()}"
+                th:each="err : ${#fields.globalErrors()}"
+                th:text="${err}"
+        ></p>
+
+        <label>
+            Email
+            <input type="email" th:field="*{email}">
+        </label>
+
+        <p class="error" th:errors="*{email}"></p>
+
+        <label>
+            Password
+            <input type="password" th:field="*{password}">
+        </label>
+
+        <p class="error" th:errors="*{password}"></p>
+
+        <button>Log in</button>
+    </form>
+
+    <p>
+        <a th:href="@{/register}">Create an account</a>
+    </p>
+
+    <p>
+        <a th:href="@{/items}">Back to items</a>
+    </p>
+
+</main>
+
+</body>
+
+</html>
