@@ -2,9 +2,6 @@
 
 Campus Lost & Found is a Spring Boot web application. Sprint 1 implements a small end-to-end vertical slice: a student can create an account, log in, report a found item, and see the persisted item on the public browse page.
 
-## Team members
-- Replace with your name
-
 ## Requirements
 - Java 17
 - Maven
