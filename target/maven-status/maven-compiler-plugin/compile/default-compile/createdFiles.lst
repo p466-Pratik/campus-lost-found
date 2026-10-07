@@ -1,0 +1,11 @@
+edu/iu/lostfound/LostFoundApplication.class
+edu/iu/lostfound/web/LoginForm.class
+edu/iu/lostfound/domain/User.class
+edu/iu/lostfound/web/AuthController.class
+edu/iu/lostfound/data/UserRepository.class
+edu/iu/lostfound/domain/Item$Status.class
+edu/iu/lostfound/domain/Item.class
+edu/iu/lostfound/data/ItemRepository.class
+edu/iu/lostfound/web/ItemController.class
+edu/iu/lostfound/web/RegistrationForm.class
+edu/iu/lostfound/web/ReportItemForm.class

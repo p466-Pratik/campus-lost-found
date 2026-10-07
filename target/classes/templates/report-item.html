@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <title>Report Found Item</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<main class="form-page">
+
+    <h1>Report Found Item</h1>
+
+    <form
+            th:action="@{/items}"
+            th:object="${reportItemForm}"
+            method="post"
+    >
+        <label>
+            Item name
+            <input th:field="*{name}">
+        </label>
+
+        <p class="error" th:errors="*{name}"></p>
+
+        <label>
+            Description
+            <textarea rows="5" th:field="*{description}"></textarea>
+        </label>
+
+        <p class="error" th:errors="*{description}"></p>
+
+        <label>
+            Location found
+            <input th:field="*{locationFound}">
+        </label>
+
+        <p class="error" th:errors="*{locationFound}"></p>
+
+        <label>
+            Date found
+            <input type="date" th:field="*{dateFound}">
+        </label>
+
+        <p class="error" th:errors="*{dateFound}"></p>
+
+        <button>Report item</button>
+    </form>
+
+    <p>
+        <a th:href="@{/items}">Cancel</a>
+    </p>
+
+</main>
+
+</body>
+
+</html>
