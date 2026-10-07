@@ -6,6 +6,12 @@ Campus Lost & Found is a Spring Boot web application. Sprint 1 implements a smal
 - Java 17
 - Maven
 
+## Download and open the project
+1. Download the project ZIP file.
+2. Open or extract the ZIP file.
+3. Open Terminal.
+4. Use `cd` to move into the project folder.
+
 ## Build and test
 ```bash
 ./mvnw clean test
