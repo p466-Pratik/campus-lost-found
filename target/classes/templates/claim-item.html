@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <title>Claim Item</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header>
+    <h1>Campus Lost & Found</h1>
+
+    <nav>
+        <a th:href="@{/items}">Browse Items</a>
+        <a th:href="@{/claims/mine}">My Claims</a>
+    </nav>
+</header>
+
+<main class="form-page">
+
+    <h2>Claim Item</h2>
+
+    <h3 th:text="${item.name}">Item</h3>
+
+    <p th:text="${item.description}">
+        Item description
+    </p>
+
+    <p>
+        <strong>Found at:</strong>
+        <span th:text="${item.locationFound}"></span>
+    </p>
+
+    <form
+            th:action="@{/items/{id}/claim(id=${item.id})}"
+            th:object="${claimForm}"
+            method="post"
+    >
+
+        <p
+                class="error"
+                th:if="${#fields.hasGlobalErrors()}"
+                th:each="err : ${#fields.globalErrors()}"
+                th:text="${err}"
+        ></p>
+
+        <label>
+            Describe identifying details that show this item belongs to you:
+            <textarea
+                    th:field="*{ownershipDetails}"
+                    rows="6"
+            ></textarea>
+        </label>
+
+        <p
+                class="error"
+                th:if="${#fields.hasErrors('ownershipDetails')}"
+                th:errors="*{ownershipDetails}"
+        ></p>
+
+        <button type="submit">Submit Claim</button>
+    </form>
+
+    <p>
+        <a th:href="@{/items}">Cancel</a>
+    </p>
+
+</main>
+
+</body>
+</html>

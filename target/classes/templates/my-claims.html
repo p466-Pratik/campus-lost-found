@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <title>My Claims</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header>
+    <h1>Campus Lost & Found</h1>
+
+    <nav>
+        <a th:href="@{/items}">Browse Items</a>
+        <a th:href="@{/claims/mine}">My Claims</a>
+    </nav>
+</header>
+
+<main>
+
+    <h2>My Claims</h2>
+
+    <p th:if="${#lists.isEmpty(claims)}">
+        You have not submitted any claims.
+    </p>
+
+    <article
+            class="item-card"
+            th:each="claim : ${claims}"
+    >
+        <h3 th:text="${claim.item.name}">
+            Item
+        </h3>
+
+        <p>
+            <strong>Status:</strong>
+            <span th:text="${claim.status}">PENDING</span>
+        </p>
+
+        <p>
+            <strong>Your ownership details:</strong>
+        </p>
+
+        <p th:text="${claim.ownershipDetails}">
+            Ownership details
+        </p>
+
+        <div th:if="${claim.adminResponse != null and !#strings.isEmpty(claim.adminResponse)}">
+            <p>
+                <strong>Admin response:</strong>
+            </p>
+
+            <p th:text="${claim.adminResponse}">
+                Admin response
+            </p>
+        </div>
+    </article>
+
+</main>
+
+</body>
+</html>

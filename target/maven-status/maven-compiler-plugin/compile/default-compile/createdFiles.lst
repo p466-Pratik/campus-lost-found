@@ -1,10 +1,15 @@
+edu/iu/lostfound/web/ClaimController.class
 edu/iu/lostfound/LostFoundApplication.class
 edu/iu/lostfound/web/LoginForm.class
+edu/iu/lostfound/domain/Claim$Status.class
+edu/iu/lostfound/domain/Claim.class
 edu/iu/lostfound/domain/User.class
+edu/iu/lostfound/web/ClaimForm.class
 edu/iu/lostfound/web/AuthController.class
 edu/iu/lostfound/data/UserRepository.class
 edu/iu/lostfound/domain/Item$Status.class
 edu/iu/lostfound/domain/Item.class
+edu/iu/lostfound/data/ClaimRepository.class
 edu/iu/lostfound/data/ItemRepository.class
 edu/iu/lostfound/web/ItemController.class
 edu/iu/lostfound/web/RegistrationForm.class
