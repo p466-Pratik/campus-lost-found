@@ -1,0 +1,10 @@
+target/
+.git/
+.idea/
+*.iml
+.DS_Store
+
+lostfound.db
+*.db
+*.db-journal
+data/
