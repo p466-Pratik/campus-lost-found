@@ -1,4 +1,3 @@
-
 package edu.iu.lostfound.domain;
 
 import jakarta.persistence.*;
@@ -9,6 +8,11 @@ import jakarta.persistence.*;
         uniqueConstraints = @UniqueConstraint(columnNames = "email")
 )
 public class User {
+
+  public enum Role {
+    STUDENT,
+    ADMIN
+  }
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,6 +27,10 @@ public class User {
   @Column(name = "password_hash", nullable = false)
   private String passwordHash;
 
+  @Enumerated(EnumType.STRING)
+  @Column
+  private Role role = Role.STUDENT;
+
   protected User() {
   }
 
@@ -30,6 +38,14 @@ public class User {
     this.name = name;
     this.email = email;
     this.passwordHash = passwordHash;
+    this.role = Role.STUDENT;
+  }
+
+  public User(String name, String email, String passwordHash, Role role) {
+    this.name = name;
+    this.email = email;
+    this.passwordHash = passwordHash;
+    this.role = role;
   }
 
   public Long getId() {
@@ -46,5 +62,9 @@ public class User {
 
   public String getPasswordHash() {
     return passwordHash;
+  }
+
+  public Role getRole() {
+    return role == null ? Role.STUDENT : role;
   }
 }

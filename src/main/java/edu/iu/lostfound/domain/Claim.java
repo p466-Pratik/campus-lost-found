@@ -41,8 +41,7 @@ public class Claim {
     @Column(name = "admin_response", length = 1500)
     private String adminResponse;
 
-    protected Claim() {
-    }
+    protected Claim() {}
 
     public Claim(Item item, User claimant, String ownershipDetails) {
         this.item = item;
@@ -73,5 +72,20 @@ public class Claim {
 
     public String getAdminResponse() {
         return adminResponse;
+    }
+
+    public void approve(String response) {
+        this.status = Status.APPROVED;
+        this.adminResponse = response;
+    }
+
+    public void decline(String response) {
+        this.status = Status.DECLINED;
+        this.adminResponse = response;
+    }
+
+    public void requestMoreInfo(String response) {
+        this.status = Status.MORE_INFO_REQUESTED;
+        this.adminResponse = response;
     }
 }

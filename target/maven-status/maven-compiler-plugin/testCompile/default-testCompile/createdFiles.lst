@@ -1,3 +1,4 @@
 edu/iu/lostfound/data/ItemRepositoryTest.class
+edu/iu/lostfound/web/AdminClaimControllerTest.class
 edu/iu/lostfound/data/ClaimRepositoryTest.class
 edu/iu/lostfound/web/ItemControllerTest.class

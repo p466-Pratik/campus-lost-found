@@ -46,6 +46,14 @@ public class ItemController {
           s.getAttribute("userName")
   );
 
+  boolean isAdmin = false;
+  Long userId = (Long) s.getAttribute("userId");
+  if (userId != null) {
+   User currentUser = users.findById(userId).orElse(null);
+   isAdmin = currentUser != null && currentUser.getRole() == User.Role.ADMIN;
+  }
+  m.addAttribute("isAdmin", isAdmin);
+
   return "items";
  }
 

@@ -1,8 +1,6 @@
-
 package edu.iu.lostfound.domain;
 
 import jakarta.persistence.*;
-
 import java.time.LocalDate;
 
 @Entity
@@ -81,5 +79,9 @@ public class Item {
 
   public User getFinder() {
     return finder;
+  }
+
+  public void markClaimed() {
+    this.status = Status.CLAIMED;
   }
 }

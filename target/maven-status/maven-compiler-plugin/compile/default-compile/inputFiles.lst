@@ -5,6 +5,8 @@
 /Users/pratikpatel/Software_development_work_and_classes/p466/campus-lost-found/src/main/java/edu/iu/lostfound/domain/Claim.java
 /Users/pratikpatel/Software_development_work_and_classes/p466/campus-lost-found/src/main/java/edu/iu/lostfound/domain/Item.java
 /Users/pratikpatel/Software_development_work_and_classes/p466/campus-lost-found/src/main/java/edu/iu/lostfound/domain/User.java
+/Users/pratikpatel/Software_development_work_and_classes/p466/campus-lost-found/src/main/java/edu/iu/lostfound/web/AdminClaimController.java
+/Users/pratikpatel/Software_development_work_and_classes/p466/campus-lost-found/src/main/java/edu/iu/lostfound/web/AdminDecisionForm.java
 /Users/pratikpatel/Software_development_work_and_classes/p466/campus-lost-found/src/main/java/edu/iu/lostfound/web/AuthController.java
 /Users/pratikpatel/Software_development_work_and_classes/p466/campus-lost-found/src/main/java/edu/iu/lostfound/web/ClaimController.java
 /Users/pratikpatel/Software_development_work_and_classes/p466/campus-lost-found/src/main/java/edu/iu/lostfound/web/ClaimForm.java

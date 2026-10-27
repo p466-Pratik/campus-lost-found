@@ -30,6 +30,13 @@
         </a>
 
         <a
+                th:if="${isAdmin}"
+                th:href="@{/admin/claims}"
+        >
+            Admin Claim Review
+        </a>
+
+        <a
                 th:unless="${loggedIn}"
                 th:href="@{/register}"
         >

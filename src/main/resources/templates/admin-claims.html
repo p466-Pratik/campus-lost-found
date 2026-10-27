@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>Admin Claim Review</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>Campus Lost & Found</h1>
+    <nav><a th:href="@{/items}">Browse Items</a></nav>
+</header>
+<main>
+    <h2>Admin Claim Review</h2>
+    <p th:if="${#lists.isEmpty(claims)}">No claims have been submitted.</p>
+    <article class="item-card" th:each="claim : ${claims}">
+        <h3 th:text="${claim.item.name}">Item</h3>
+        <p><strong>Claimant:</strong> <span th:text="${claim.claimant.name}"></span></p>
+        <p><strong>Status:</strong> <span th:text="${claim.status}"></span></p>
+        <p><strong>Ownership details:</strong> <span th:text="${claim.ownershipDetails}"></span></p>
+        <a class="button" th:href="@{/admin/claims/{id}(id=${claim.id})}">Review claim</a>
+    </article>
+</main>
+</body>
+</html>
