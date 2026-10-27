@@ -41,3 +41,13 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t campus-lost-found .
+
+      - name: Save Docker image
+        run: docker save campus-lost-found:latest -o campus-lost-found.tar
+
+      - name: Upload Docker image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: campus-lost-found-docker-image
+          path: campus-lost-found.tar
+          retention-days: 7
