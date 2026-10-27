@@ -9,7 +9,7 @@ on:
 jobs:
 
   build-test:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Checkout repository
@@ -38,7 +38,7 @@ jobs:
 
   docker-build:
     needs: build-test
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Checkout repository
