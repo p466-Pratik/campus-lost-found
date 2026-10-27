@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;
 
-public interface ClaimRepository extends JpaRepository<Claim, Llong> {
+public interface ClaimRepository extends JpaRepository<Claim, Long> {
 
     @EntityGraph(attributePaths = {"item"})
     List<Claim> findByClaimantIdOrderByIdDesc(Long claimantId);
