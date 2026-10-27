@@ -1,13 +1,16 @@
+
 name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-
   build-test:
     runs-on: self-hosted
 
@@ -27,14 +30,6 @@ jobs:
 
       - name: Build and run tests
         run: ./mvnw -B verify
-
-      - name: Upload test reports
-        if: always()
-        uses: actions/upload-artifact@v3.2.2-node20
-        with:
-          name: test-reports
-          path: target/surefire-reports
-
 
   docker-build:
     needs: build-test
